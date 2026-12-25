@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.tmp
+.DS_Store
+Thumbs.db
+
+# 防止私人课件照片与逐字稿被误推到公开仓库
+_photos/
+_work_transcript.md
+_work/

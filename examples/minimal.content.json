@@ -1,0 +1,68 @@
+{
+  "siteTitle": "我的复习站",
+  "siteWord": "期末复习",
+  "about": {
+    "author": "",
+    "siteUrl": "",
+    "repo": "",
+    "feedback": "",
+    "note": "进度只存在本机浏览器。上线后把 about.siteUrl 改成你的网址再跑一次构建，分享二维码就会出现。"
+  },
+  "subjects": [
+    {
+      "id": "subject1",
+      "badge": "学",
+      "name": "在这里改成你的科目名",
+      "tagline": "一句话说明课程范围（例：期末闭卷 120 分钟）",
+      "examDate": "",
+      "todayCount": 5,
+      "chapters": [
+        {
+          "no": "01",
+          "title": "第一章标题",
+          "cards": [
+            {
+              "id": "k1",
+              "title": "第一个考点标题",
+              "stars": "☆☆",
+              "verify": "pending",
+              "src": "课件第 3 页",
+              "body": "<p class='txt'>在这里写这个考点的答案与要点，重点用 <b>加粗</b>。</p><ul class='rows'><li>要点一</li><li>要点二</li></ul>",
+              "fill": {
+                "body": "<p class='txt'>老师没展开、但教材上有的一段补充（会默认折叠，点按钮才展开）。</p>",
+                "src": "教材第 X 章"
+              },
+              "quiz": {
+                "q": "<p class='txt'>这里写一道单选题干：</p>",
+                "opts": [
+                  "正确选项（放在第 0 位）",
+                  "干扰项一",
+                  "干扰项二",
+                  "干扰项三"
+                ],
+                "ans": 0,
+                "why": "<p class='txt'>这里写为什么选它、其他选项错在哪。</p>",
+                "traps": [
+                  2
+                ],
+                "onote": {
+                  "2": "针对选这项的同学写一句提醒"
+                }
+              }
+            },
+            {
+              "id": "k2",
+              "title": "第二个考点标题",
+              "stars": "☆",
+              "verify": "pending",
+              "body": "<p class='txt'>核对无误后把 verify 改成 checked（已核对）或 verified（已复算）。</p>"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "这里写整门课的说明或还没核对完的事项。"
+      ]
+    }
+  ]
+}

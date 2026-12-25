@@ -1,0 +1,48 @@
+# 可选：GitHub Actions 自动构建并发布 Pages
+# 默认模板用 main / docs 分支直接托管，不需要 Actions。
+# 想用自动部署时，把本文件放到 .github/workflows/pages.yml，并把 Settings → Pages → Source 改成 GitHub Actions。
+# 流程：校验 content.json（不通过则中止，不动线上旧站）→ 生成到 dist/index.html → HTML 自检 → 上传 Pages。
+name: build-and-deploy-pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 校验 content.json（防止坏数据上线）
+        run: python scripts/check_content.py content.json
+      - name: 生成复习站 HTML 到 dist/
+        run: python scripts/build.py content.json dist/index.html
+      - name: 生成产物自检
+        run: python scripts/verify_html.py dist/index.html content.json
+      - name: 上传 Pages 产物
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

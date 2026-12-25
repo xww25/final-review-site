@@ -1,0 +1,291 @@
+{
+  "siteTitle": "期末复习站 · 公开模板演示",
+  "siteWord": "复习站",
+  "about": {
+    "author": "xww25",
+    "siteUrl": "https://xww25.github.io/final-review-site/",
+    "repo": "https://github.com/xww25/final-review-site",
+    "feedback": "https://github.com/xww25/final-review-site/issues",
+    "note": "本页为开源模板的在线演示，内容是公开数理知识与通用学习方法示例；学习进度只存在你自己的浏览器里。"
+  },
+  "subjects": [
+    {
+      "id": "math",
+      "badge": "数",
+      "name": "高等数学·极限",
+      "tagline": "公开演示数据 · 极限与连续基础",
+      "chapters": [
+        {
+          "no": "01",
+          "title": "极限与等价无穷小",
+          "cards": [
+            {
+              "id": "lec-lhopital",
+              "kind": "lecture",
+              "title": "讲解 · 洛必达法则的条件与失效",
+              "verify": "verified",
+              "src": "数学公共知识（示例讲解卡）",
+              "blocks": [
+                {
+                  "h": "1. 三个前提条件",
+                  "body": "<p class='txt'>① 未定式必须是 <b>0/0</b> 或 <b>∞/∞</b>；② 在 x₀ 的<b>去心邻域</b>内 f(x)、g(x) 均可导且 <b>g′(x) ≠ 0</b>；③ <b>lim f′(x)/g′(x)</b> 存在或为 ∞。</p>"
+                },
+                {
+                  "h": "2. 为什么不能反推",
+                  "body": "<p class='txt'>若导数比的极限不存在且不是 ∞，<b>不能反推原极限不存在</b>。例：lim<sub>x→∞</sub> (x + sin x)/x = 1，但分子分母求导后的极限 lim (1 + cos x) 不存在。</p>"
+                },
+                {
+                  "h": "3. 速算例题",
+                  "body": "<p class='txt'>lim<sub>x→0</sub> (e<sup>x</sup> − 1 − x)/x<sup>2</sup>：属 0/0 型，连续用两次洛必达得 lim e<sup>x</sup>/2 = <b>1/2</b>（也可由泰勒展开直接读出）。</p>"
+                }
+              ]
+            },
+            {
+              "id": "m-lim1",
+              "title": "第一重要极限",
+              "stars": "☆☆☆",
+              "verify": "verified",
+              "src": "公共数学知识 · 已数值复算",
+              "body": "<p class='txt'>当 x → 0 时，<b>lim (sin x)/x = 1</b>（x 用弧度制）。</p><ul class='rows'><li>条件：必须是 <b>x → 0</b> 且分子 sin 里的变量与分母完全一致。</li><li>变体：lim<sub>x→0</sub> tan x / x = 1。</li></ul>",
+              "quiz": {
+                "q": "<p class='txt'>极限 <b>lim<sub>x→0</sub> (sin 3x)/x</b> 的值是：</p>",
+                "opts": [
+                  "3",
+                  "1",
+                  "1/3",
+                  "0"
+                ],
+                "ans": 0,
+                "why": "<p class='txt'>凑标准形：(sin 3x)/x = 3 · (sin 3x)/(3x) → 3 × 1 = <b>3</b>。</p>",
+                "traps": [
+                  1
+                ],
+                "onote": {
+                  "1": "直接套 lim sin u / u = 1 的前提是分子分母的 u 一致，这里分子是 3x、分母是 x，系数 3 不能丢。"
+                }
+              }
+            },
+            {
+              "id": "m-equiv",
+              "title": "常用等价无穷小（x→0）",
+              "stars": "☆☆☆",
+              "verify": "verified",
+              "src": "公共数学知识 · 已数值复算",
+              "body": "<ul class='rows'><li>sin x ~ x，tan x ~ x，arcsin x ~ x</li><li>ln(1+x) ~ x，e<sup>x</sup> − 1 ~ x</li><li><b>1 − cos x ~ x<sup>2</sup>/2</b>（最容易记漏系数 1/2）</li></ul><p class='note'>乘除因子可整体替换；加减项不要直接替换（误差项可能同阶抵消）。</p>",
+              "fill": {
+                "body": "<p class='txt'>例如 lim<sub>x→0</sub> (x − sin x)/x<sup>3</sup> 不能直接把 sin x 换成 x（会得到 0，而正确答案是 <b>1/6</b>）；等价无穷小要求替换部分与原式的误差是高阶小量，乘除因子整体替换最安全。</p>",
+                "src": "教材补全 · 等价无穷小替换条件"
+              },
+              "quiz": {
+                "q": "<p class='txt'>当 x → 0 时，与 1 − cos x 等价的是（单选）：</p>",
+                "opts": [
+                  "x",
+                  "x<sup>2</sup>/2",
+                  "2x<sup>2</sup>",
+                  "x<sup>2</sup>"
+                ],
+                "ans": 1,
+                "why": "<p class='txt'>由泰勒展开 cos x = 1 − x²/2 + o(x²)，所以 1 − cos x ~ <b>x²/2</b>。</p>",
+                "traps": [
+                  0
+                ],
+                "onote": {
+                  "0": "sin x 才等价于 x；1 − cos x 是二阶无穷小，比 x 高阶。"
+                }
+              }
+            },
+            {
+              "id": "m-lhopital",
+              "title": "洛必达法则适用条件",
+              "stars": "☆☆☆",
+              "verify": "verified",
+              "src": "公共数学知识",
+              "body": "<p class='txt'>必须同时满足：<b>0/0 或 ∞/∞</b> 未定式 + 去心邻域可导且 <b>g′(x) ≠ 0</b> + <b>导数比的极限存在（或为 ∞）</b>。</p>",
+              "quiz": {
+                "q": "<p class='txt'>下列极限中，<b>不能</b>用一次洛必达法则直接得到结果的是（多选）：</p>",
+                "opts": [
+                  "lim<sub>x→1</sub> (x − 1)/(x<sup>2</sup> − 1)",
+                  "lim<sub>x→∞</sub> (x + sin x)/x",
+                  "lim<sub>x→0</sub> (e<sup>x</sup> − 1)/x"
+                ],
+                "ans": [
+                  1
+                ],
+                "why": "<p class='txt'>B 对：(1 + cos x)/1 的极限不存在且不为 ∞，洛必达失效（原极限其实 = 1）。A 求导后 1/(2x) → 1/2；C 求导后 e<sup>x</sup> → 1，都可用。</p>",
+                "traps": [
+                  0
+                ],
+                "onote": {
+                  "0": "A 是标准 0/0 型且导数比极限存在，完全可以直接用洛必达。"
+                }
+              }
+            },
+            {
+              "id": "m-cont",
+              "title": "函数连续的定义",
+              "stars": "☆☆",
+              "verify": "checked",
+              "src": "公共数学知识",
+              "body": "<p class='txt'>f(x) 在 x₀ 连续 ⇔ <b>lim<sub>x→x₀</sub> f(x) = f(x₀)</b>。</p><ul class='rows'><li>拆开看：极限存在 + 函数在该点有定义 + 两者相等，缺一不可。</li><li>间断点常见三类：可去间断点（极限存在但不等于函数值）、跳跃间断点（左右极限不相等）、无穷间断点。</li></ul>"
+            },
+            {
+              "id": "m-squeeze",
+              "title": "夹逼准则",
+              "stars": "☆",
+              "verify": "pending",
+              "src": "演示：待核标记示例",
+              "body": "<p class='txt'>若在 x₀ 的某去心邻域内 g(x) ≤ f(x) ≤ h(x)，且 lim g(x) = lim h(x) = A，则 lim f(x) = <b>A</b>。</p><p class='note'>此卡故意标为「待核」，用于演示页面上方的待核对提醒与「只看待核对」筛选；正式整理资料时请对照教材确认后再改成 checked / verified。</p>"
+            }
+          ]
+        },
+        {
+          "no": "02",
+          "title": "导数与链式法则",
+          "cards": [
+            {
+              "id": "m-deriv-def",
+              "title": "导数的极限定义",
+              "stars": "☆☆☆",
+              "verify": "verified",
+              "src": "公共数学知识",
+              "body": "<p class='txt'>f′(x₀) = lim<sub>Δx→0</sub> [f(x₀+Δx) − f(x₀)] / Δx = lim<sub>x→x₀</sub> [f(x) − f(x₀)]/(x − x₀)。</p><p class='note'>几何意义：曲线在 (x₀, f(x₀)) 处切线的斜率；可导必连续，连续不一定可导（如 y = |x| 在 x = 0）。</p>",
+              "quiz": {
+                "q": "<p class='txt'>若 f 在 x₀ 处连续但 lim<sub>Δx→0</sub> [f(x₀+Δx) − f(x₀−Δx)]/(2Δx) 存在，能否断定 f′(x₀) 存在？</p>",
+                "opts": [
+                  "一定能，这就是导数定义",
+                  "不能，对称导数存在推不出单侧/普通导数存在"
+                ],
+                "ans": 1,
+                "why": "<p class='txt'>对称差商消掉了不对称信息。反例 f(x) = |x| 在 x₀ = 0：连续，对称导数 = 0 存在，但普通导数不存在。</p>",
+                "traps": [
+                  0
+                ],
+                "onote": {
+                  "0": "对称差商是 Δx→0 同时从两边逼近，两个方向不对称变化时可能掩盖尖点（如 |x|）。"
+                }
+              }
+            },
+            {
+              "id": "m-chain",
+              "title": "复合函数链式法则",
+              "stars": "☆☆",
+              "verify": "verified",
+              "src": "公共数学知识",
+              "body": "<p class='txt'>若 y = f(u)、u = g(x) 均可导，则 dy/dx = <b>f′(u) · g′(x)</b>（由外向内逐层求导再相乘）。</p><ul class='rows'><li>例：y = sin(2x)，外层导数 cos(2x)，内层导数 2 → <b>y′ = 2cos(2x)</b>。</li></ul>",
+              "quiz": {
+                "q": "<p class='txt'>函数 y = (3x + 1)<sup>4</sup> 的导数是：</p>",
+                "opts": [
+                  "4(3x+1)<sup>3</sup>",
+                  "12(3x+1)<sup>3</sup>",
+                  "3(3x+1)<sup>4</sup>"
+                ],
+                "ans": 1,
+                "why": "<p class='txt'>外层幂函数求导得 4(3x+1)³，乘以内层 (3x+1)′ = 3 → <b>12(3x+1)³</b>。</p>",
+                "traps": [
+                  0
+                ],
+                "onote": {
+                  "0": "只对外层求了导，漏乘内层函数对 x 的导数 3。"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "exams": [
+        {
+          "id": "math-mock1",
+          "title": "示例小模考 · 极限与导数",
+          "duration": 5,
+          "note": "3 题共 5 分，限时 5 分钟；交卷自动判分，错题进错题本。",
+          "questions": [
+            {
+              "id": "q1",
+              "kp": "等价无穷小",
+              "score": 2,
+              "q": "<p class='txt'>lim<sub>x→0</sub> (1 − cos x)/x<sup>2</sup> 等于：</p>",
+              "opts": [
+                "1",
+                "1/2",
+                "0",
+                "2"
+              ],
+              "ans": 1,
+              "why": "<p class='txt'>1 − cos x ~ x²/2，所以比值极限为 <b>1/2</b>。</p>"
+            },
+            {
+              "id": "q2",
+              "kp": "链式法则",
+              "score": 2,
+              "q": "<p class='txt'>y = ln(1 + 2x) 在 x = 0 处的导数 y′(0) = ？</p>",
+              "opts": [
+                "1",
+                "2",
+                "1/2",
+                "0"
+              ],
+              "ans": 1,
+              "why": "<p class='txt'>y′ = 2/(1 + 2x)，代入 x = 0 得 <b>2</b>。</p>"
+            },
+            {
+              "id": "q3",
+              "kp": "可导与连续",
+              "score": 1,
+              "q": "<p class='txt'>关于一元函数在某点的连续与可导，正确的是：</p>",
+              "opts": [
+                "连续一定可导",
+                "可导一定连续",
+                "连续与可导等价"
+              ],
+              "ans": 1,
+              "why": "<p class='txt'>可导 ⇒ 连续；连续 ⇏ 可导（反例 |x| 在 0 点）。</p>"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "本学科为开源模板自带的公开演示数据（高等数学极限/导数常识），公式已做数值抽样核对。",
+        "把你自己的 content.json 替换根目录同名文件即可换成任何科目。"
+      ],
+      "notesTitle": "关于这份示例"
+    },
+    {
+      "id": "learn",
+      "badge": "学",
+      "name": "高效学习方法",
+      "tagline": "公开演示数据 · 不限于期末，兴趣学习也能用",
+      "chapters": [
+        {
+          "no": "01",
+          "title": "记忆与练习",
+          "cards": [
+            {
+              "id": "s-active",
+              "title": "主动回忆（测试效应）",
+              "stars": "☆☆☆",
+              "verify": "checked",
+              "src": "通用学习科学常识",
+              "body": "<p class='txt'>合上资料先逼自己复述/作答，再对照答案，比反复重读更能巩固长期记忆。</p><ul class='rows'><li>对应本站用法：多用「遮挡自测」和「闪卡」，点一下想一次再核对。</li></ul>"
+            },
+            {
+              "id": "s-space",
+              "title": "间隔重复",
+              "stars": "☆☆☆",
+              "verify": "checked",
+              "src": "通用学习科学常识",
+              "body": "<p class='txt'>把复习分散到多天（快忘时再复习），优于考前一晚集中突击一次性看完。</p><ul class='rows'><li>对应本站用法：每天先看「今日任务」，它优先排待加强和到期的卡。</li></ul>"
+            },
+            {
+              "id": "s-interleave",
+              "title": "交错练习",
+              "stars": "☆☆",
+              "verify": "pending",
+              "src": "通用学习科学常识",
+              "body": "<p class='txt'>把相近题型混合着练（而不是同一题型连刷 50 道），训练「判断该用哪个方法」的能力。</p><p class='note'>标为 pending 仅作演示。</p>"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
